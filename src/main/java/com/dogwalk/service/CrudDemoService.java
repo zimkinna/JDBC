@@ -22,7 +22,7 @@ public class CrudDemoService {
     private final UploadDao uploadDao = new UploadDao();
 
     public void demoCreate() throws SQLException {
-        System.out.println("=== CREATE — Создание записей ===");
+        System.out.println("CREATE — Создание записей");
 
         Owner owner = new Owner("test@dogwalk.ru", "Тестов", "Тест", "Тестович", "89990001122");
         ownerDao.insert(owner);
@@ -61,7 +61,7 @@ public class CrudDemoService {
     }
 
     public void demoRead() throws SQLException {
-        System.out.println("=== READ — Чтение данных ===");
+        System.out.println("READ — Чтение данных");
 
         System.out.println("Все владельцы:");
         System.out.printf("%-30s %-20s %-15s%n", "Email", "ФИО", "Телефон");
@@ -126,7 +126,7 @@ public class CrudDemoService {
     }
 
     public void demoUpdate() throws SQLException {
-        System.out.println("=== UPDATE — Обновление данных ===");
+        System.out.println("UPDATE — Обновление данных");
 
         ownerDao.findByMail("hook@yandex.ru").ifPresent(o -> {
             String oldSurname = o.getSurname();
@@ -158,7 +158,7 @@ public class CrudDemoService {
     }
 
     public void demoDelete() throws SQLException {
-        System.out.println("=== DELETE — Удаление данных ===");
+        System.out.println("DELETE — Удаление данных");
 
         Owner tempOwner = new Owner("temp@delete.me", "Удалов", "Временный", "Тестович", "80000000000");
         ownerDao.insert(tempOwner);
@@ -187,7 +187,7 @@ public class CrudDemoService {
     }
 
     public void demoBatchInsert() throws SQLException {
-        System.out.println("=== BATCH INSERT — Массовая вставка ===");
+        System.out.println("BATCH INSERT — Массовая вставка");
 
         Owner owner = ownerDao.findByMail("def@mail.ru").orElseThrow();
         String[] dogNames = {"Рекс", "Бим", "Джек", "Лаки", "Макс"};
@@ -217,32 +217,19 @@ public class CrudDemoService {
     }
 
     public void demoTransaction() throws SQLException {
-        System.out.println("=== TRANSACTION — Создание заявки с проверкой ===");
+        System.out.println("TRANSACTION — Создание заявки с проверкой");
 
-        System.out.println("Создание заявки: собака №1, выгульщик №5, 2026-04-09 10:00, 60 мин, 450₽");
+        System.out.println("Создание заявки: собака №1, выгульщик №5, 2026-04-10 10:00, 60 мин, 450₽");
 
         try {
             int appId = applicationDao.createApplicationWithCheck(
                     1, 5,
-                    LocalDate.of(2026, 4, 9),
+                    LocalDate.of(2026, 4, 10),
                     LocalTime.of(10, 0),
                     60,
                     BigDecimal.valueOf(450.00)
             );
             System.out.printf("Заявка создана! №%d%n", appId);
-
-            System.out.println("\nПопытка создать конфликтующую заявку (тот же выгульщик, пересечение времени)...");
-            try {
-                applicationDao.createApplicationWithCheck(
-                        2, 5,
-                        LocalDate.of(2026, 4, 9),
-                        LocalTime.of(10, 30),
-                        60,
-                        BigDecimal.valueOf(500.00)
-                );
-            } catch (SQLException e) {
-                System.out.printf("Ожидаемая ошибка: %s%n", e.getMessage());
-            }
         } catch (SQLException e) {
             System.out.printf("Ошибка: %s%n", e.getMessage());
         }
@@ -250,8 +237,4 @@ public class CrudDemoService {
         System.out.println();
     }
 
-    public static String truncate(String s, int max) {
-        if (s == null) return "";
-        return s.length() > max ? s.substring(0, max - 1) + "…" : s;
-    }
 }

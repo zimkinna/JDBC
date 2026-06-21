@@ -12,7 +12,7 @@ public class BusinessQueryService {
             SELECT 
                 w.id_walker AS "ID",
                 w.work_experience AS "Опыт работы",
-                w.rate AS "Ставка (₽/час)",
+                w.rate AS "Ставка",
                 w.free_hours AS "Свободное время",
                 COUNT(a.record_number) AS "Количество заявок"
             FROM walkers w
@@ -24,13 +24,13 @@ public class BusinessQueryService {
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             System.out.printf("%-6s %-45s %-15s %-35s %-15s%n",
-                    "ID", "Опыт работы", "Ставка (₽/час)", "Свободное время", "Кол-во заявок");
-            System.out.println("=".repeat(120));
+                    "ID", "Опыт работы", "Ставка", "Свободное время", "Кол-во заявок");
+            System.out.println("_".repeat(120));
             while (rs.next()) {
                 System.out.printf("%-6d %-45s %-15.2f %-35s %-15d%n",
                         rs.getInt("ID"),
                         rs.getString("Опыт работы"),
-                        rs.getBigDecimal("Ставка (₽/час)"),
+                        rs.getBigDecimal("Ставка"),
                         rs.getString("Свободное время"),
                         rs.getInt("Количество заявок"));
             }
@@ -63,7 +63,7 @@ public class BusinessQueryService {
             System.out.printf("%-6s %-20s %-6s %-10s %-10s %-15s %-10s %-10s %-15s %-25s%n",
                     "№", "Порода", "Возраст", "Размер", "Шерсть",
                     "Фамилия", "Имя", "Отчество", "Телефон", "Email");
-            System.out.println("=".repeat(140));
+            System.out.println("_".repeat(140));
             while (rs.next()) {
                 String patronymic = rs.getString("Отчество");
                 if (patronymic == null || patronymic.isEmpty()) patronymic = "-";
@@ -165,7 +165,7 @@ public class BusinessQueryService {
                     System.out.printf("%-8s %-35s %-12s %-8s %-15s %-12s %-30s %-25s %-15s%n",
                             "№", "Выгульщик", "Дата", "Время", "Длительность", "Стоимость",
                             "Маршрут", "Описание", "Статус");
-                    System.out.println("=".repeat(170));
+                    System.out.println("_".repeat(170));
                     while (rs.next()) {
                         hasWalks = true;
                         String route = rs.getString("Маршрут");
@@ -221,7 +221,7 @@ public class BusinessQueryService {
             System.out.printf("%-6s %-20s %-15s %-10s %-30s %-12s %-8s %-8s %-12s %-12s%n",
                     "№", "Порода", "Фамилия", "Имя", "Выгульщик", "Дата", "Время", "Мин.",
                     "Стоимость", "Статус");
-            System.out.println("=".repeat(150));
+            System.out.println("_".repeat(150));
             int count = 0;
             while (rs.next()) {
                 count++;
